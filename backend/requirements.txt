@@ -1,0 +1,39 @@
+# Web framework
+fastapi==0.115.*
+uvicorn[standard]==0.34.*
+python-multipart==0.0.*
+
+# HTTP & GitHub
+httpx==0.28.*
+pygithub==2.*
+
+# LLM
+openai==1.*
+langchain==0.3.*
+langchain-openai==0.3.*
+
+# Static analysis
+tree-sitter==0.23.*
+semgrep==1.*
+
+# Security scanning
+detect-secrets==1.*
+trufflehog==3.*
+
+# Data & validation
+pydantic==2.*
+pydantic-settings==2.*
+
+# Utilities
+python-dotenv==1.*
+structlog==24.*
+
+# Testing
+pytest==8.*
+pytest-asyncio==0.25.*
+pytest-cov==6.*
+httpx==0.28.*
+
+# Dev
+ruff==0.11.*
+mypy==1.*

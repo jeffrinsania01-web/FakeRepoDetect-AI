@@ -1,0 +1,87 @@
+# Suspicious domains for network detection
+# Format: one domain per line
+# Lines starting with # are comments
+
+# Known malicious TLDs frequently abused
+tk
+ml
+ga
+cf
+gq
+xyz
+top
+club
+work
+date
+faith
+accountant
+download
+racing
+win
+loan
+review
+party
+science
+cricket
+bid
+trade
+stream
+
+# Known C2 and malicious domains (examples - replace with real threat intel)
+pastebin.com
+raw.githubusercontent.com
+gist.githubusercontent.com
+bit.ly
+tinyurl.com
+t.co
+goo.gl
+ow.ly
+is.gd
+buff.ly
+adf.ly
+shorte.st
+bc.vc
+ouo.io
+clk.sh
+linkbucks.com
+adfoc.us
+
+# Dynamic DNS providers often abused
+no-ip.com
+duckdns.org
+freedns.afraid.org
+dynv6.net
+changeip.com
+dnsdynamic.org
+freemyip.com
+nsupdate.info
+spdyn.de
+myip.ch
+
+# File hosting / sharing often used for payload delivery
+anonfiles.com
+bayfiles.com
+file.io
+transfer.sh
+ix.io
+sprunge.us
+pastebin.com
+ghostbin.com
+hastebin.com
+rentry.co
+ctrlv.it
+justpaste.it
+
+# Webhook / callback services abused for C2
+webhook.site
+requestbin.com
+beeceptor.com
+hookbin.com
+piping.fish
+mockbin.org
+requestbin.net
+ultrahook.com
+ngrok.io
+localtunnel.me
+serveo.net
+pagekite.me

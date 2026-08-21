@@ -1,0 +1,103 @@
+# Suspicious patterns configuration
+# Add custom detection rules here
+
+rules:
+  # Cryptocurrency miners
+  - id: "SUSP-CUSTOM-001"
+    name: "Custom Crypto Miner Pattern"
+    description: "Detects custom cryptocurrency mining patterns"
+    pattern: "(stratum|mining|pool)\.(tcp|ssl)://"
+    category: "malware"
+    severity: "high"
+    languages: ["javascript", "typescript", "python", "go", "rust"]
+    confidence: 0.85
+
+  - id: "SUSP-CUSTOM-002"
+    name: "Monero Mining"
+    description: "Monero/cryptonight mining patterns"
+    pattern: "(xmrig|cryptonight|monero|randomx)"
+    category: "malware"
+    severity: "high"
+    languages: ["all"]
+    confidence: 0.9
+
+  # Data exfiltration
+  - id: "SUSP-CUSTOM-003"
+    name: "Data Exfiltration via DNS"
+    description: "Detects DNS tunneling patterns"
+    pattern: "(dns|nslookup|dig)\s+(txt|exfil|data)"
+    category: "data_exfiltration"
+    severity: "high"
+    languages: ["python", "go", "shell", "bash"]
+    confidence: 0.8
+
+  # Persistence
+  - id: "SUSP-CUSTOM-004"
+    name: "Systemd Service Installation"
+    description: "Persistence via systemd service"
+    pattern: "systemctl\s+(enable|start)\s+[^\s]+\.service"
+    category: "persistence"
+    severity: "medium"
+    languages: ["shell", "bash", "python"]
+    confidence: 0.75
+
+  # Command execution
+  - id: "SUSP-CUSTOM-005"
+    name: "Dangerous Shell Commands"
+    description: "Highly destructive shell commands"
+    pattern: "(rm\s+-rf\s+/|dd\s+if=.*of=/dev/|mkfs|fdisk|parted|wipefs)"
+    category: "command_execution"
+    severity: "critical"
+    languages: ["shell", "bash", "python", "go"]
+    confidence: 0.95
+
+  # Anti-analysis
+  - id: "SUSP-CUSTOM-006"
+    name: "Anti-Debugging Check"
+    description: "Checks for debugger presence"
+    pattern: "(IsDebuggerPresent|CheckRemoteDebuggerPresent|ptrace\s*\(\s*PTRACE_TRACEME)"
+    category: "anti_analysis"
+    severity: "medium"
+    languages: ["c", "cpp", "csharp", "go", "rust"]
+    confidence: 0.8
+
+  # Supply chain
+  - id: "SUSP-CUSTOM-007"
+    name: "Package.json Manipulation"
+    description: "Suspicious package.json modifications"
+    pattern: "(postinstall|preinstall|prepare|prepublishOnly)\s*:\s*[^\n]*(curl|wget|fetch|http)"
+    category: "supply_chain"
+    severity: "high"
+    languages: ["javascript", "typescript"]
+    file_patterns: ["package.json"]
+    confidence: 0.85
+
+  # Credential theft
+  - id: "SUSP-CUSTOM-008"
+    name: "Browser Credential Access"
+    description: "Accessing browser credential stores"
+    pattern: "(Login Data|cookies\.sqlite|key4\.db|logins\.json|signons\.sqlite)"
+    category: "credential_theft"
+    severity: "high"
+    languages: ["python", "go", "rust", "c", "cpp"]
+    confidence: 0.9
+
+  # Process injection
+  - id: "SUSP-CUSTOM-009"
+    name: "Process Hollowing"
+    description: "Process hollowing technique"
+    pattern: "(CreateProcess|NtCreateProcess|NtUnmapViewOfSection|VirtualAllocEx|WriteProcessMemory|CreateRemoteThread|SetThreadContext|ResumeThread)"
+    category: "process_injection"
+    severity: "critical"
+    languages: ["c", "cpp", "csharp", "go", "rust"]
+    confidence: 0.9
+
+  # Reconnaissance
+  - id: "SUSP-CUSTOM-010"
+    name: "Internal Network Scanning"
+    description: "Scanning internal network ranges"
+    pattern: "(192\.168|10\.|172\.(1[6-9]|2[0-9]|3[0-1]))\.\d+\.\d+"
+    category: "reconnaissance"
+    severity: "medium"
+    languages: ["all"]
+    confidence: 0.7

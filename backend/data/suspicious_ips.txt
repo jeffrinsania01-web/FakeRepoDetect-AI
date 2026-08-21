@@ -1,0 +1,22 @@
+# Suspicious IP addresses for network detection
+# Format: one IP or CIDR per line
+# Lines starting with # are comments
+
+# Known malicious IP ranges (examples - replace with real threat intel feeds)
+# These are placeholder examples
+
+# Tor exit nodes (examples)
+185.220.101.0/24
+185.220.102.0/24
+
+# Known VPN/proxy ranges often abused
+# Add known bad IP ranges from threat intelligence feeds here
+
+# Example format:
+# 192.0.2.0/24
+# 198.51.100.0/24
+# 203.0.113.0/24
+
+# Individual suspicious IPs (examples)
+# 1.2.3.4
+# 5.6.7.8
